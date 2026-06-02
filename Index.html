@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Shruti ❤️</title>
+<style>
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#ffd1dc,#fff0d6);
+overflow-x:hidden;
+}
+.hero{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+.card{
+background:rgba(255,255,255,.95);
+max-width:900px;
+width:100%;
+padding:35px;
+border-radius:30px;
+box-shadow:0 15px 40px rgba(0,0,0,.15);
+text-align:center;
+}
+h1{margin-top:0;}
+button{
+border:none;
+padding:15px 28px;
+border-radius:30px;
+font-size:18px;
+cursor:pointer;
+}
+#letter{
+display:none;
+text-align:left;
+white-space:pre-wrap;
+line-height:1.9;
+font-size:17px;
+}
+.heart{
+position:fixed;
+pointer-events:none;
+animation:float linear infinite;
+}
+@keyframes float{
+from{transform:translateY(100vh);}
+to{transform:translateY(-120px);}
+}
+.counter{
+font-size:20px;
+margin:15px 0;
+font-weight:bold;
+}
+#surprise{
+display:none;
+margin-top:25px;
+padding:20px;
+border-radius:20px;
+background:#fff4f8;
+}
+.fadein{
+animation:fade .8s ease;
+}
+@keyframes fade{
+from{opacity:0;}
+to{opacity:1;}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+<div class="card">
+<h1>💌 A Message For Shruti 💌</h1>
+
+<div class="counter" id="daysCounter"></div>
+
+<p>If you're reading this after waking up, good morning Frooti ❤️</p>
+
+<button onclick="startLetter()">Open Your Letter 🍓</button>
+
+<div id="letter"></div>
+
+<div id="surprise" class="fadein">
+<h2>One More Thing... ❤️</h2>
+<p>
+No matter how many fights, misunderstandings, or rough days we have,
+I still choose you.
+And if I had to do it all over again,
+I'd still choose you.
+Every single time.
+</p>
+<h3>Forever yours,<br>Aarush ❤️</h3>
+</div>
+
+</div>
+</div>
+
+<script>
+// Change this date if you want
+const relationshipStart = new Date("2025-01-01");
+
+const today = new Date();
+const diff = Math.floor((today - relationshipStart)/(1000*60*60*24));
+
+document.getElementById("daysCounter").innerHTML =
+"❤️ Thinking about you for " + diff + " days ❤️";
+
+const message = `Hey Shruti,
+
+I have been thinking about everything lately and honestly I just wanted to say this properly.
+
+I know meri insecurities aur overthinking ne kaafi baar beech mein aake cheezein complicated kar di. Main apne fears aur doubts me itna tangle ho raha tha ki kabhi kabhi jo tu actually kar rahi thi mere liye, usko properly appreciate hi nahi kar paya shayad.
+
+But after thinking about everything, I genuinely see it now. I see your efforts. I see how much you try for us, and I know there are things you do for me that you have never really done for anyone else. Trust me I don't take that for granted.
+
+Agar maine kabhi aisa feel karwaya ho ki tere efforts unnoticed ya unappreciated hain, then I'm really sorry.
+
+You deserve to be appreciated for everything you do, and I want you to know that I genuinely appreciate it all, probably a lot more than I actually say.
+
+I love you so much and despite all our stupid fights, misunderstandings, and rough days, that feeling hasn't changed even for a second.
+
+And I'm not just saying sorry for the mistakes I made, I actually want to work on them too.
+
+Thank you for staying, for trying, and for loving me even when I made things difficult sometimes.
+
+I love you, and I'm genuinely really grateful to have you Frooti ❤️`;
+
+function startLetter(){
+document.querySelector("button").style.display="none";
+const box=document.getElementById("letter");
+box.style.display="block";
+
+let i=0;
+function type(){
+ if(i<message.length){
+   box.textContent += message.charAt(i);
+   i++;
+   setTimeout(type,16);
+ } else {
+   setTimeout(()=>{
+      document.getElementById("surprise").style.display="block";
+   },1200);
+ }
+}
+type();
+}
+
+for(let i=0;i<40;i++){
+const heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML=["❤️","💖","💕","💗"][Math.floor(Math.random()*4)];
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(15+Math.random()*25)+"px";
+heart.style.animationDuration=(5+Math.random()*7)+"s";
+document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
